@@ -3,9 +3,9 @@ import Movie from '../models/movieModel.js';
 // Add new movie
 export const addMovie = async (req, res) => {
   try {
-    const { title, description, releaseDate, director, cast, duration, rating } = req.body;
+    const { title, description, releaseDate, director, cast,  poster, duration, rating } = req.body;
 
-    if (!title || !description || !releaseDate || !director || !duration) {
+    if (!title || !description || !releaseDate || !director || !duration || !poster) {
       return res.status(400).json({ message: "All required fields must be provided" });
     }
 
@@ -14,6 +14,7 @@ export const addMovie = async (req, res) => {
       description,
       releaseDate,
       director,
+       poster,
       cast,
       duration,
       rating
@@ -36,7 +37,7 @@ export const addMovie = async (req, res) => {
 export const updateMovie = async (req, res) => {
   try {
     const { id } = req.params;
-    const { title, description, releaseDate, director, cast, duration, rating } = req.body;
+    const { title, description, releaseDate, director, cast, duration, rating, poster } = req.body;
 
     const updatedMovie = await Movie.findByIdAndUpdate(
       id,
@@ -46,6 +47,7 @@ export const updateMovie = async (req, res) => {
         ...(releaseDate && { releaseDate }),
         ...(director && { director }),
         ...(cast && { cast }),
+        ...(poster && {poster}),
         ...(duration && { duration }),
         ...(rating && { rating })
       },
@@ -96,6 +98,24 @@ export const getAllMovies = async (req, res) => {
   try {
     const movies = await Movie.find();
     res.status(200).json({ message: "Movies fetched successfully", movies });
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ message: "Server error" });
+  }
+};
+
+
+// Search movies by title
+export const searchMovies = async (req, res) => {
+  try {
+    const { query } = req.query; // /movie/search?query=...
+    if (!query) return res.status(400).json({ message: "Query is required" });
+
+    const movies = await Movie.find({
+      title: { $regex: query, $options: "i" } // case-insensitive
+    });
+
+    res.status(200).json({ movies });
   } catch (error) {
     console.error(error);
     res.status(500).json({ message: "Server error" });

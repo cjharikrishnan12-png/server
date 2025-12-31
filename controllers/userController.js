@@ -122,7 +122,7 @@ export const getUserById = async (req, res) => {
 export const updateUser = async (req, res) => {
   try {
     const { id } = req.params;  
-    const { name, email, password } = req.body;
+    const { name, email, password, role } = req.body;
 
     const user = await User.findById(id);
     if (!user) {
@@ -131,7 +131,9 @@ export const updateUser = async (req, res) => {
 
     if (name) user.name = name;
     if (email) user.email = email;
-    if (password) user.password = password;
+    if (role) user.role = role;
+   if (password) {user.password = await bcrypt.hash(password, 12);}
+
 
     const updatedUser = await user.save();
 

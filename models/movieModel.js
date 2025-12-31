@@ -1,47 +1,46 @@
 import mongoose from "mongoose";
-const movieSchema= new mongoose.Schema(
-   
-   {
-    title:{
-            type:String,
-            required:[true,"please enter movie title"],
-            trim:true,
-        },
-        description:{
-            type:String,
-            required:[true,"please enter a description"],
-            trim:true,
-        },
-        releaseDate:{
-            type:String,
-            required:[true,"add release date"],
+
+const movieSchema = new mongoose.Schema(
+  {
+    title: {
+      type: String,
+      required: true,
+      trim: true,
     },
-    director:{
-        type:String,
-        required:[true,"add director name"],
+    description: {
+      type: String,
+      required: true,
     },
-    cast:[
-       {
-        name:{type:String,required:true},
-        role:{type:String},
+    releaseDate: {
+      type: String,
+      required: true,
     },
+    director: {
+      type: String,
+      required: true,
+    },
+    cast: [
+      {
+        name: String,
+        role: String,
+      },
     ],
-    duration:{
-        type:Number,
-        required:[true,"addd duration"],
+    duration: {
+      type: Number,
+      required: true,
     },
-    rating:{
-        type:Number,
-        default:0,
-        min:0,
-        max:10,
+    rating: {
+      type: Number,
+      default: 0,
+      min: 0,
+      max: 10,
     },
-},
-   
-   
-   
-   
-    { timestamps: true }
+    poster: {
+      type: String,
+      required: true,
+    },
+  },
+  { timestamps: true }
 );
 
 const Movie = mongoose.model("Movie", movieSchema);
